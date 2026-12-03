@@ -1,5 +1,67 @@
 # Release Notes
 
+## 1.4.0 — 2026-12-02
+
+A dependency release. `readingbat-core` moves from 3.5.0 to 3.7.0, Kotlin to
+2.5.0, and the Gradle wrapper to 9.9.3. It also ships the fixes that make
+`make uber` and the `Procfile` start the server again. No challenge content
+has changed, and nothing about authoring or registering challenges is
+different.
+
+### Highlights
+
+- **Framework bump.** `readingbat-core`/`readingbat-kotest` move to 3.7.0,
+  two minor releases, which is why this is 1.4.0 rather than a patch. 3.6.0
+  replaces the pgjdbc-ng database driver with the PostgreSQL JDBC driver;
+  3.7.0 runs the Prometheus agent inside the server through prometheus-proxy's
+  Ktor plugin and moves the Kotlin scripting runtime that evaluates Kotlin
+  challenges to 2.5.0. `ContentTests` passes unchanged, and the fat jar,
+  started the way the `Procfile` starts it, serves the site.
+- **Kotlin 2.5.0.** The build moves with the framework. `core-utils` moves to
+  5.5.0, Ktor to 3.6.2, Kotest to 6.2.7, and `kotlin-logging` to 8.0.7.
+- **The uberjar runs again.** `make uberjar` (and so `make uber`) called an
+  `uberjar` task the build doesn't define; it now runs the Ktor plugin's
+  `buildFatJar`, which writes `build/libs/server.jar`. The main class was
+  `ContentServerKt`, which the build never produces, so `make run` and the
+  `Procfile`'s `java -jar` both failed at startup; it is now `ContentServer`.
+- **Tooling.** The Gradle wrapper moves to 9.9.3, detekt to 2.0.0-alpha.7,
+  and the Gradle Versions plugin to 0.67.0.
+
+### Upgrade notes
+
+- Nothing in the DSL or the content layout changed; existing `Content.kt`
+  declarations and challenge files work as-is.
+- This repo's `application.conf` has `dbmsEnabled = false` and no `agent`
+  section, so the two `readingbat-core` upgrade steps below don't apply to it
+  as shipped. A deployment that turned either on needs them:
+  - **Database (3.6.0).** `DBMS_URL` changes from
+    `jdbc:pgsql://<host>:<port>/readingbat?ssl.mode=Require` to
+    `jdbc:postgresql://<host>:<port>/readingbat?sslmode=require`. Leave
+    `DBMS_DRIVER_CLASSNAME` unset, or remove it if it names
+    `com.impossibl.postgres.jdbc.PGDriver`. The server stops at startup on the
+    old settings.
+  - **Prometheus agent (3.7.0).** The server stops at startup while
+    `agent.enabled` or `AGENT_ENABLED` is `true`. Move the settings to the
+    `prometheus-proxy.agent` section (the proxy host to
+    `prometheus-proxy.agent.proxy` or `PROMETHEUS_PROXY`), then remove
+    `agent.enabled` and `AGENT_ENABLED`.
+- Building still requires **JDK 25**, and detekt is still on a `2.0.0-alpha`
+  line.
+
+### Versions
+
+| Component        | Version          |
+| ---------------- | ---------------- |
+| Kotlin           | 2.5.0            |
+| Ktor             | 3.6.2            |
+| readingbat-core  | 3.7.0            |
+| Kotest           | 6.2.7            |
+| core-utils       | 5.5.0            |
+| kotlin-logging   | 8.0.7            |
+| Gradle           | 9.9.3            |
+| kotlinter        | 5.7.0            |
+| detekt           | 2.0.0-alpha.7    |
+
 ## 1.3.0 — 2026-10-13
 
 A dependency and tooling release. `readingbat-core` takes a minor bump, the

@@ -4,7 +4,21 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.4.0] - 2026-12-02
+
+Dependency release: `readingbat-core` moves two minor versions to 3.7.0,
+Kotlin to 2.5.0, and the Gradle wrapper to 9.9.3. It also carries the
+`make uberjar` and main-class fixes merged since 1.3.0. No challenge content
+changed.
+
+### Changed
+- Bumped `readingbat-core`/`readingbat-kotest` to 3.7.0, `core-utils` to
+  5.5.0, Kotlin to 2.5.0, Ktor to 3.6.2, Kotest to 6.2.7, and
+  `kotlin-logging` to 8.0.7.
+- Bumped detekt to 2.0.0-alpha.7 and the Gradle Versions plugin to 0.67.0.
+- Upgraded the Gradle wrapper to 9.9.3 (`gradle-wrapper.jar`,
+  `gradle-wrapper.properties`, and the `gradle-wrapper` entry in the version
+  catalog that `make upgrade-wrapper` reads).
 
 ### Fixed
 - `make uberjar`, and so `make uber`, ran `./gradlew uberjar`, a task the build
