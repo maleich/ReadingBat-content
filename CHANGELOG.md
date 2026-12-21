@@ -4,11 +4,31 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.5.0] - 2026-12-20
+
+Dependency release: `readingbat-core` moves to 3.8.0, which carries a
+prometheus-proxy security fix, and `core-utils` moves to 6.1.0 with it.
+kotlinter takes a major bump to 6.0.0 and the Gradle wrapper moves to 9.9.4.
+It also carries the test-stderr fix merged since 1.4.0. No challenge content
+changed.
+
+### Changed
+- Bumped `readingbat-core`/`readingbat-kotest` 3.7.0 → 3.8.0, whose
+  prometheus-proxy 4.11.0 is a security release, and `core-utils` 5.5.0 →
+  6.1.0, the common-utils version readingbat-core 3.8.0 is built on: 6.x isn't
+  binary compatible with 5.x, so the two move together. Kotest 6.2.7 → 6.3.0
+  and Ktor 3.6.2 → 3.6.3 match what readingbat-core 3.8.0 brings.
+- Bumped kotlinter 5.7.0 → 6.0.0, which runs ktlint 2.0.0, and detekt to
+  2.0.0-alpha.8. The sources lint clean under both with no changes.
+- Upgraded the Gradle wrapper to 9.9.4 (`gradle-wrapper.properties` and the
+  `gradle-wrapper` entry in the version catalog that `make upgrade-wrapper`
+  reads; `gradle-wrapper.jar` is unchanged from 9.9.3).
 
 ### Fixed
-
-- Test stderr now shows in the console. `testLogging` listed `STANDARD_ERROR` and then set `showStandardStreams = false`, which removes both stream events, so anything a test wrote to stderr reached only the JUnit XML report.
+- Test stderr now shows in the console. `testLogging` listed `STANDARD_ERROR`
+  and then set `showStandardStreams = false`, which removes both stream
+  events, so anything a test wrote to stderr reached only the JUnit XML
+  report.
 
 ## [1.4.0] - 2026-12-02
 
