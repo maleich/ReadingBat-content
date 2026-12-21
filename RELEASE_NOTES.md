@@ -1,5 +1,61 @@
 # Release Notes
 
+## 1.5.0 — 2026-12-20
+
+A dependency release, prompted by a security fix. `readingbat-core` moves from
+3.7.0 to 3.8.0, `core-utils` from 5.5.0 to 6.1.0, kotlinter to 6.0.0, and the
+Gradle wrapper to 9.9.4. No challenge content has changed, and nothing about
+authoring or registering challenges is different.
+
+### Highlights
+
+- **Security fix.** `readingbat-core`/`readingbat-kotest` move to 3.8.0,
+  whose prometheus-proxy 4.11.0 is a security release. It is a minor release,
+  which is why this is 1.5.0 rather than a patch. `ContentTests` passes
+  unchanged, and the fat jar, started the way the `Procfile` starts it,
+  serves the site.
+- **`core-utils` 6.1.0.** readingbat-core 3.8.0 is built on common-utils 6.x,
+  which isn't binary compatible with 5.x, so `core-utils` has to move with it.
+  Kotest 6.3.0 and Ktor 3.6.3 also match what readingbat-core 3.8.0 brings.
+- **kotlinter 6.0.0.** A major bump that moves linting to ktlint 2.0.0. The
+  existing sources pass `make lint` under it without changes. detekt moves to
+  2.0.0-alpha.8.
+- **Test stderr in the console.** Anything a test writes to stderr now shows
+  in the Gradle output. Before, `showStandardStreams = false` silently dropped
+  the `STANDARD_ERROR` event the build asked for, and stderr reached only the
+  JUnit XML report.
+- **Gradle wrapper 9.9.4.** `gradle-wrapper.properties` and the
+  `gradle-wrapper` catalog entry move together; the wrapper JAR is the same as
+  9.9.3's.
+
+### Upgrade notes
+
+- Nothing in the DSL or the content layout changed; existing `Content.kt`
+  declarations and challenge files work as-is. The `core-utils` classes
+  `Content.kt` imports (`FileSystemSource`, `GitHubRepo`, `OwnerType`) still
+  compile unchanged across the 5.x → 6.x jump.
+- A fork that pins `core-utils` separately must move it to 6.x together with
+  `readingbat-core` 3.8.0. Mixing `core-utils` 5.x with readingbat-core 3.8.0
+  can fail at runtime, because 6.x isn't binary compatible with 5.x.
+- A fork with its own Kotlin code may see new findings from ktlint 2.0.0;
+  `make format` fixes the ones it can.
+- Building still requires **JDK 25**, and detekt is still on a `2.0.0-alpha`
+  line.
+
+### Versions
+
+| Component        | Version          |
+| ---------------- | ---------------- |
+| Kotlin           | 2.5.0            |
+| Ktor             | 3.6.3            |
+| readingbat-core  | 3.8.0            |
+| Kotest           | 6.3.0            |
+| core-utils       | 6.1.0            |
+| kotlin-logging   | 8.0.7            |
+| Gradle           | 9.9.4            |
+| kotlinter        | 6.0.0            |
+| detekt           | 2.0.0-alpha.8    |
+
 ## 1.4.0 — 2026-12-02
 
 A dependency release. `readingbat-core` moves from 3.5.0 to 3.7.0, Kotlin to
