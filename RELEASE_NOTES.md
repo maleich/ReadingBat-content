@@ -1,5 +1,73 @@
 # Release Notes
 
+## 1.6.0 — 2026-12-31
+
+A security release. `readingbat-core` moves from 3.8.0 to 3.10.0, which stops a
+crafted link from running script in a teacher's account. **Upgrade if teachers
+sign in to your site.** No challenge content has changed, and nothing about
+authoring or registering challenges is different.
+
+### Highlights
+
+- **Security fix.** In `readingbat-core` 1.3.0 through 3.9.0, a crafted link to
+  a class summary could run script in the account of the teacher who opened it.
+  3.10.0 fixes that, and moves three libraries past known vulnerabilities.
+- **Framework bump.** `readingbat-core`/`readingbat-kotest` move two minor
+  releases, which is why this is 1.6.0 rather than a patch. With the database
+  and content caching on, 3.9.0 serves stored content at once after a restart
+  and picks up a push to the content repo without one, and 3.10.0 keeps a
+  challenge's last working version when a push breaks it. `ContentTests` passes
+  unchanged, and the fat jar, started the way the `Procfile` starts it, serves
+  the site.
+- **`core-utils` is no longer declared here.** `readingbat-core` exports it, so
+  `Content.kt` still compiles, and its version can no longer drift from the one
+  `readingbat-core` was built with. 3.10.0 brings 6.2.0.
+- **Log dates are right around New Year.** The logback patterns used the
+  week-based year, so the last days of December could be logged under the next
+  year. A fork with its own `logback.xml` should change `YYYY` to `yyyy`.
+
+### Upgrade notes
+
+- Nothing in the DSL or the content layout changed; existing `Content.kt`
+  declarations and challenge files work as-is.
+- A fork that declares `core-utils` can delete the dependency and its version
+  catalog entries.
+- Descriptions that contain HTML with Tailwind classes may look different: the
+  3.10.0 stylesheet has only the classes that ReadingBat's own pages use. This
+  repo's descriptions have none.
+- This repo's `application.conf` has `production`, `dbmsEnabled`, and
+  `contentCachingEnabled` all `false`, so the steps below don't apply to it as
+  shipped. A deployment that turned any of them on should check them:
+  - **Database migration (3.9.0).** Before deploying, run `make dbmigrate` from
+    a [readingbat-core](https://github.com/readingbat/readingbat-core) checkout,
+    as the role the server signs in with, to add the `content_snapshots` table.
+    Without it the server still starts, but builds its content each time. The
+    [3.9.0 notes](https://github.com/readingbat/readingbat-core/releases/tag/3.9.0)
+    cover a database that has no Flyway history. 3.10.0 adds no migration.
+  - **Content updates (3.9.0).** With `dbmsEnabled` and `contentCachingEnabled`
+    on, a push to the content repo goes live within minutes, not at the next
+    restart. Set `CONTENT_CHECK_INTERVAL_MINS=0` to check only at startup, and
+    set `GITHUB_OAUTH`, since GitHub allows only 60 calls an hour without a
+    token.
+  - **Memory (3.9.0).** A production server evaluates every challenge in the
+    background: on every start without stored content, and on the first start of
+    each new `readingbat-core` version with it.
+- Building still requires **JDK 25**, and detekt is still on a `2.0.0-alpha`
+  line.
+
+### Versions
+
+| Component        | Version          |
+| ---------------- | ---------------- |
+| Kotlin           | 2.5.0            |
+| Ktor             | 3.6.3            |
+| readingbat-core  | 3.10.0           |
+| Kotest           | 6.3.0            |
+| kotlin-logging   | 8.0.7            |
+| Gradle           | 9.9.4            |
+| kotlinter        | 6.0.0            |
+| detekt           | 2.0.0-alpha.8    |
+
 ## 1.5.0 — 2026-12-20
 
 A dependency release, prompted by a security fix. `readingbat-core` moves from

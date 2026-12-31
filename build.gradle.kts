@@ -22,7 +22,6 @@ application {
 
 dependencies {
   implementation(libs.readingbat.core)
-  implementation(libs.core.utils)
   implementation(libs.kotlin.logging)
 
   testImplementation(libs.bundles.testing)
