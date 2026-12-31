@@ -4,6 +4,35 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-31
+
+Security release: `readingbat-core` moves two minor versions to 3.10.0, which
+fixes a script injection in the class summary page. The build no longer
+declares `core-utils`, which `readingbat-core` brings in itself. No challenge
+content changed.
+
+### Changed
+- Bumped `readingbat-core`/`readingbat-kotest` 3.8.0 → 3.10.0. 3.9.0 can keep
+  evaluated content in the database, and 3.10.0 is a security release. The
+  upgrade steps for a deployment that uses the database are in
+  [RELEASE_NOTES.md](RELEASE_NOTES.md).
+
+### Removed
+- The direct `core-utils` dependency and its version catalog entries.
+  `readingbat-core` exports `core-utils` as an API dependency, so the classes
+  `Content.kt` imports from it still resolve, now always at the version
+  `readingbat-core` was built with (6.2.0 for 3.10.0).
+
+### Fixed
+- Log timestamps showed the wrong year around New Year: December 31, 2026 was
+  logged as 2027-12-31. `logback.xml` and `logback-test.xml` used `YYYY`, the
+  week-based year, and now use `yyyy`.
+
+### Security
+- A crafted link to a class summary could run script in the account of the
+  teacher who opened it. `readingbat-core` 1.3.0 through 3.9.0 is affected;
+  3.10.0 fixes it and moves three libraries past known vulnerabilities.
+
 ## [1.5.0] - 2026-12-20
 
 Dependency release: `readingbat-core` moves to 3.8.0, which carries a
